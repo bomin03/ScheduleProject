@@ -3,6 +3,8 @@ package com.scheduleproject.schedule.service;
 import com.scheduleproject.schedule.dto.*;
 import com.scheduleproject.schedule.entity.Schedule;
 import com.scheduleproject.schedule.repository.ScheduleRepository;
+import com.scheduleproject.user.entity.User;
+import com.scheduleproject.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,17 +16,21 @@ import java.util.List;
 @RequiredArgsConstructor // final로 선언된 필드를 파라미터로 받는 생성자를 자동으로 생성 (의존성 주입용)
 public class ScheduleService {
     private final ScheduleRepository scheduleRepository; // 창고 관리인 데려오기
+    private final UserRepository userRepository;
 
     @Transactional // @Transactionnal DB 작업을 하나의 묶음으로 처리, 중간에 에러발생하면 전부 롤백됨(취소)
     public CreateScheduleResponse createSchedule(CreateScheduleRequest request) {
-        Schedule schedule = new Schedule(request.getTitle(), request.getContents(), request.getAuthorName());
+        User user = userRepository.findById(request.getUserId()).orElseThrow(
+                () -> new IllegalArgumentException("해당 유저가 존재하지 않습니다.")
+        );
+        Schedule schedule = new Schedule(request.getTitle(), request.getContents(), user);
         scheduleRepository.save(schedule);
 
         return new CreateScheduleResponse(
                 schedule.getId(),
                 schedule.getTitle(),
                 schedule.getContents(),
-                schedule.getAuthorName(),
+                schedule.getUser().getUsername(),
                 schedule.getCreatedAt(),
                 schedule.getModifiedAt()
         );
@@ -37,7 +43,7 @@ public class ScheduleService {
         return new GetScheduleResponse(
                 schedule.getTitle(),
                 schedule.getContents(),
-                schedule.getAuthorName()
+                schedule.getUser().getUsername()
         );
     }
     // 전체 조회
@@ -49,7 +55,7 @@ public class ScheduleService {
             GetScheduleResponse responseSchedule = new GetScheduleResponse(
                     schedule.getTitle(),
                     schedule.getContents(),
-                    schedule.getAuthorName()
+                    schedule.getUser().getUsername()
             );
             response.add(responseSchedule);
         }
@@ -70,7 +76,7 @@ public class ScheduleService {
                 schedule.getId(),
                 schedule.getTitle(),
                 schedule.getContents(),
-                schedule.getAuthorName(),
+                schedule.getUser().getUsername(),
                 schedule.getCreatedAt(),
                 schedule.getModifiedAt()
         );

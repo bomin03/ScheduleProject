@@ -6,11 +6,11 @@ import lombok.Getter;
 public class GetScheduleResponse {
     private final String title;
     private final String contents;
-    private final String authorName;
+    private final String username;
 
-    public GetScheduleResponse(String title, String contents, String authorName) {
+    public GetScheduleResponse(String title, String contents, String username) {
         this.title = title;
         this.contents = contents;
-        this.authorName = authorName;
+        this.username = username;
     }
 }

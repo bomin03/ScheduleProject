@@ -11,17 +11,17 @@ public class UpdateScheduleResponse {
     private Long id;
     private String title;
     private String contents;
-    private String authorName;
+    private String username;
     private LocalDateTime createAt;
     private LocalDateTime modifiedAt;
 
     // Entity를 받아서 필요한 값만 뽑아 담는 생성자
-    public UpdateScheduleResponse(Long id, String title, String contents, String authorName,
+    public UpdateScheduleResponse(Long id, String title, String contents, String usernamee,
                                   LocalDateTime createAt, LocalDateTime modifiedAt) {
         this.id = id;
         this.title = title;
         this.contents = contents;
-        this.authorName = authorName;
+        this.username = usernamee;
         this.createAt = createAt;
         this.modifiedAt = modifiedAt;
     }

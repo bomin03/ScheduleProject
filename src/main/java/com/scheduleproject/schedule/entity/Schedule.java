@@ -1,5 +1,6 @@
 package com.scheduleproject.schedule.entity;
 
+import com.scheduleproject.user.entity.User;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -21,14 +22,17 @@ public class Schedule extends BaseEntity {
     @Column(nullable = false, length = 100)
     private String contents; // 일정 내용
 
-    @Column(nullable = false, length = 50)
-    private String authorName; // 일정 작성자
+    @ManyToOne(fetch = FetchType.LAZY) //  ManyToOne: "여러 개의 일정(Many)이 한 명의 유저(One)에 속한다"는 관계
+    @JoinColumn(name = "user_id")
+    // 실제 DB의 schedules 테이블에 "user_id" 라는 외래키(FK) 컬럼 생성
+    private User user;
 
-    public Schedule(String title, String contents, String authorName) {
+    public Schedule(String title, String contents, User user) {
         this.title = title;
         this.contents = contents;
-        this.authorName = authorName;
+        this.user = user;
     }
+
     public void update(String title, String contents) {
         this.title = title;
         this.contents = contents;
