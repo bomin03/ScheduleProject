@@ -22,3 +22,4 @@ public class BaseEntity {
     @LastModifiedDate // 저장, 수정 상관없이 값이 바뀔 때마다 자동으로 현재시간 갱신
     private LocalDateTime modifiedAt;
 }
+
