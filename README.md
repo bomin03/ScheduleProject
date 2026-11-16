@@ -23,3 +23,13 @@
 
 ### 연관관계 구현
 * 일정은 작성, 유저명 필드 대신 유저 고유 식별자 필드를 갖는다.
+
+## 실행 방법
+
+DB 접속 정보는 저장소에 두지 않고 환경변수로 주입합니다.
+
+```bash
+export DB_USERNAME=root
+export DB_PASSWORD=<로컬 MySQL 비밀번호>
+./gradlew bootRun
+```
